@@ -54,14 +54,6 @@ try {
 
 const db = admin.firestore();
 
-const distPath = path.join(__dirname, "dist");
-
-app.use(express.static(distPath));
-
-app.get("*", (req, res) => {
-  res.sendFile(path.join(distPath, "index.html"));
-});
-
 let transporter;
 
 const setupEmailTransporter = () => {
@@ -1471,8 +1463,18 @@ app.get("/api/users", async (req, res) => {
   }
 });
 
-// ========== 404 HANDLER ==========
+const distPath = path.join(__dirname, "dist");
 
+app.use(express.static(distPath));
+
+app.get("*", (req, res) => {
+  if (req.path.startsWith("/api")) {
+    return;
+  }
+  res.sendFile(path.join(distPath, "index.html"));
+});
+
+// ========== 404 HANDLER ==========
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -1506,7 +1508,6 @@ app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📍 Health check: http://localhost:${PORT}/health`);
   console.log(`📍 API Base: http://localhost:${PORT}/api`);
-  console.log(`📍 Test route: http://localhost:${PORT}/`);
   console.log(`📧 Email Service: Gmail (Professional)`);
   console.log(`🏢 Brand: G-Bone Apparel`);
 });
