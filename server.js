@@ -1,4 +1,3 @@
-// D:\ecommerence ashia\project1\backend\server.js
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -10,7 +9,6 @@ import path from "path";
 import { fileURLToPath } from "url";
 import paymentRoutes from "./routes/payment.js";
 
-// ES module fix for __dirname
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -18,16 +16,13 @@ dotenv.config();
 
 const app = express();
 
-// CORS configuration
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:5173"],
+    origin: true,
     credentials: true,
   })
 );
 
-// ⚠️ CRITICAL: Stripe webhook endpoint MUST receive RAW body
-// Mount webhook route BEFORE body parsers
 app.use(
   "/api/payment/webhook",
   express.raw({ type: "application/json" }),
@@ -59,7 +54,14 @@ try {
 
 const db = admin.firestore();
 
-// ========== PROFESSIONAL EMAIL CONFIGURATION ==========
+const distPath = path.join(__dirname, "dist");
+
+app.use(express.static(distPath));
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(distPath, "index.html"));
+});
+
 let transporter;
 
 const setupEmailTransporter = () => {
@@ -558,7 +560,7 @@ const emailTemplates = {
 // ========== API ROUTES ==========
 
 // Test Route
-app.get("/", (req, res) => {
+app.get("/api", (req, res) => {
   res.json({
     message: "G-Bone Apparel Backend API 🚀",
     timestamp: new Date().toISOString(),
@@ -1499,7 +1501,7 @@ app.use((req, res) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📍 Health check: http://localhost:${PORT}/health`);
