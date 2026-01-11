@@ -1,1 +1,0 @@
-import{R as e}from"./index-CFqnLYQc.js";const a=()=>e.createElement("div",{className:"container mx-auto p-4"},e.createElement("h1",{className:"text-3xl font-bold mb-6"},"User Profile"),e.createElement("p",null,"User profile management - functionality to be implemented"));export{a as default};
