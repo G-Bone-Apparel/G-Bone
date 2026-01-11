@@ -1356,8 +1356,6 @@ app.delete("/api/products/:id", async (req, res) => {
   }
 });
 
-// ========== DASHBOARD ROUTES ==========
-
 // Dashboard statistics
 app.get("/api/dashboard/stats", async (req, res) => {
   try {
