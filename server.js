@@ -124,6 +124,8 @@ const emailService = {
       console.log("✅ Email sent successfully");
       console.log(`📍 Message ID: ${result.messageId}`);
       console.log(`📍 Response: ${result.response}`);
+      console.log("📍 Accepted:", result.accepted);
+      console.log("📍 Rejected:", result.rejected);
 
       return {
         success: true,
@@ -674,6 +676,7 @@ app.post("/api/orders", async (req, res) => {
     const orderWithId = { id: docRef.id, ...orderData };
 
     // Send order confirmation email
+    console.log("📧 About to send confirmation email to:", customerEmail);
     const emailResult = await emailService.sendEmail(
       customerEmail,
       `Order Confirmed #${docRef.id
@@ -681,6 +684,7 @@ app.post("/api/orders", async (req, res) => {
         .toUpperCase()} - Thank You for Your Purchase!`,
       emailTemplates.orderConfirmation(orderWithId, customerName)
     );
+    console.log("📧 Email result:", emailResult);
 
     res.status(201).json({
       success: true,
@@ -1461,7 +1465,7 @@ app.get("/api/users", async (req, res) => {
   }
 });
 
-const distPath = path.join(__dirname, "dist");
+const distPath = path.join(__dirname, "frontend");
 
 app.use(express.static(distPath));
 
